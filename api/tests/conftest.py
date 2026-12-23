@@ -45,9 +45,7 @@ PASSWORD = "correct-horse-battery"
 @pytest.fixture(scope="session", autouse=True)
 def _migrate() -> None:
     api = ROOT / "api"
-    subprocess.run(
-        [sys.executable, "-m", "alembic", "upgrade", "head"], cwd=api, check=True
-    )
+    subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=api, check=True)
 
 
 @dataclass
