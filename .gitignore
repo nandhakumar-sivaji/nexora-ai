@@ -1,0 +1,42 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!web/.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+.aws/
+
+# Local data: database cluster, uploads, development mail
+.data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+test-results/
+playwright-report/
+web/tests/e2e/.auth/
+
+# Logs, editors, OS
+*.log
+.idea/
+.vscode/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

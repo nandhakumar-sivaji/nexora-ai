@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-link: var(--link);
+  --color-brand-black: var(--brand-black);
+  --color-brand-red: var(--brand-red);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+}
+
+/* Every text color below meets WCAG AA (4.5:1) on background, card and muted. */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.17 0.004 20);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.004 20);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.004 20);
+  --primary: oklch(0.52 0.205 25);
+  --link: oklch(0.5 0.2 25);
+  /* The black and red color fields of public pages, the same in both themes. */
+  --brand-black: oklch(0.135 0.002 20);
+  --brand-red: oklch(0.48 0.19 25);
+  --scrollbar: oklch(0.55 0.215 25);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.002 20);
+  --secondary-foreground: oklch(0.22 0.005 20);
+  --muted: oklch(0.955 0.002 20);
+  --muted-foreground: oklch(0.47 0.006 20);
+  --accent: oklch(0.945 0.006 20);
+  --accent-foreground: oklch(0.22 0.005 20);
+  /* Amber, so late work and errors never look like the red accent. */
+  --destructive: oklch(0.5 0.12 55);
+  --success: oklch(0.47 0.11 155);
+  --warning: oklch(0.5 0.09 95);
+  --border: oklch(0.905 0.003 20);
+  --input: oklch(0.86 0.004 20);
+  --ring: oklch(0.6 0.2 25);
+  --sidebar: oklch(0.97 0.001 20);
+}
+
+.dark {
+  --background: oklch(0.135 0.002 20);
+  --foreground: oklch(0.96 0.002 20);
+  --card: oklch(0.175 0.003 20);
+  --card-foreground: oklch(0.96 0.002 20);
+  --popover: oklch(0.195 0.004 20);
+  --popover-foreground: oklch(0.96 0.002 20);
+  --primary: oklch(0.55 0.215 25);
+  --link: oklch(0.72 0.16 22);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.24 0.004 20);
+  --secondary-foreground: oklch(0.96 0.002 20);
+  --muted: oklch(0.225 0.004 20);
+  --muted-foreground: oklch(0.72 0.006 20);
+  --accent: oklch(0.26 0.012 20);
+  --accent-foreground: oklch(0.97 0.002 20);
+  --destructive: oklch(0.79 0.145 65);
+  --success: oklch(0.77 0.13 157);
+  --warning: oklch(0.84 0.13 95);
+  --border: oklch(0.275 0.005 20);
+  --input: oklch(0.34 0.006 20);
+  --ring: oklch(0.62 0.2 25);
+  --sidebar: oklch(0.155 0.003 20);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Pages fade out and in. The menu around them stays still. */
+::view-transition-old(.page-fade) {
+  animation: 140ms ease-in both fade-away;
+}
+::view-transition-new(.page-fade) {
+  animation: 260ms ease-out 100ms both fade-up;
+}
+/* Clicks keep working while a page fades. */
+::view-transition {
+  pointer-events: none;
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Content further down eases in as it is scrolled into view. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
